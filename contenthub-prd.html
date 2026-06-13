@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContentHub PRD · 产品需求文档 v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:#f8f7f4;
+  --bg2:#f0ede6;
+  --bg3:#e8e4db;
+  --ink:#1a1917;
+  --ink2:#3d3b37;
+  --ink3:#6b6860;
+  --muted:#9e9b95;
+  --rule:#ddd9d0;
+  --rule2:#ccc8be;
+  --accent:#c0392b;
+  --accent-bg:#fdf3f2;
+  --blue:#1e3a5f;
+  --blue-bg:#f0f4f9;
+  --green:#1a4731;
+  --green-bg:#f0f7f3;
+  --amber:#7a4a00;
+  --amber-bg:#fdf6ed;
+  --sidebar:260px;
+  --header:56px;
+}
+
+html{font-size:15px;scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased;}
+
+/* ── HEADER ── */
+.site-header{
+  position:fixed;top:0;left:0;right:0;height:var(--header);
+  background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;z-index:100;
+}
+.site-header .brand{
+  font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;
+  color:#fff;letter-spacing:0.04em;display:flex;align-items:center;gap:12px;
+}
+.site-header .brand-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;
+}
+.site-header .meta{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;color:rgba(255,255,255,0.35);
+  letter-spacing:0.08em;display:flex;gap:24px;
+}
+.header-tag{
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);
+  padding:3px 10px;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;
+  font-family:'IBM Plex Mono',monospace;color:rgba(255,255,255,0.5);
+}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  position:fixed;top:var(--header);left:0;bottom:0;width:var(--sidebar);
+  background:var(--bg2);border-right:1px solid var(--rule);
+  overflow-y:auto;padding:2rem 0;z-index:50;
+}
+.sidebar::-webkit-scrollbar{width:4px;}
+.sidebar::-webkit-scrollbar-track{background:transparent;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--rule2);border-radius:2px;}
+
+.nav-section{margin-bottom:0.25rem;}
+.nav-section-label{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--muted);
+  padding:0.75rem 1.5rem 0.35rem;display:block;
+}
+.nav-link{
+  display:flex;align-items:center;gap:8px;
+  padding:0.45rem 1.5rem;font-size:13px;color:var(--ink3);
+  text-decoration:none;transition:all 0.15s;border-left:2px solid transparent;
+  font-weight:300;
+}
+.nav-link:hover{color:var(--ink);background:var(--bg3);}
+.nav-link.active{color:var(--ink);border-left-color:var(--accent);background:var(--bg3);font-weight:400;}
+.nav-link .num{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);
+  min-width:20px;
+}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sidebar);margin-top:var(--header);min-height:calc(100vh - var(--header));}
+.content{max-width:760px;padding:3.5rem 3.5rem 6rem;}
+
+/* ── SECTIONS ── */
+.prd-section{padding-bottom:4rem;border-bottom:1px solid var(--rule);margin-bottom:0;}
+.prd-section:last-child{border-bottom:none;}
+
+/* ── SECTION HEADER ── */
+.section-eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:0.6rem;
+  display:flex;align-items:center;gap:8px;
+}
+.section-eyebrow::after{content:'';flex:1;height:1px;background:var(--rule);}
+
+h1.section-title{
+  font-family:'Noto Serif SC',serif;font-size:28px;font-weight:700;
+  color:var(--ink);line-height:1.3;margin-bottom:1.5rem;letter-spacing:-0.01em;
+}
+h2.sub-title{
+  font-family:'Noto Serif SC',serif;font-size:19px;font-weight:600;
+  color:var(--ink);margin:2.5rem 0 1rem;padding-top:0.5rem;
+}
+h3.sub-sub{
+  font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:500;
+  color:var(--ink2);margin:1.75rem 0 0.6rem;letter-spacing:0.01em;
+}
+
+p{font-size:14px;line-height:1.85;color:var(--ink2);margin-bottom:1rem;}
+p:last-child{margin-bottom:0;}
+
+/* ── COVER BLOCK ── */
+.cover-block{
+  background:var(--ink);color:#fff;padding:3rem 3.5rem;
+  margin-bottom:0;position:relative;overflow:hidden;
+}
+.cover-block::before{
+  content:'PRD';
+  position:absolute;right:-1rem;bottom:-2.5rem;
+  font-family:'IBM Plex Mono',monospace;font-size:120px;font-weight:500;
+  color:rgba(255,255,255,0.04);line-height:1;pointer-events:none;
+}
+.cover-block .doc-tag{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.2em;
+  text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1.5rem;
+}
+.cover-block h1{
+  font-family:'Noto Serif SC',serif;font-size:36px;font-weight:700;
+  color:#fff;line-height:1.2;margin-bottom:0.75rem;
+}
+.cover-block .subtitle{
+  font-size:15px;color:rgba(255,255,255,0.55);line-height:1.7;
+  max-width:520px;margin-bottom:2rem;
+}
+.cover-meta{
+  display:flex;gap:2rem;flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,0.1);padding-top:1.5rem;
+}
+.cover-meta-item .label{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.15em;
+  text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:4px;
+}
+.cover-meta-item .val{font-size:13px;color:rgba(255,255,255,0.7);font-weight:300;}
+
+/* ── INFO BOXES ── */
+.infobox{
+  border-left:3px solid;padding:1rem 1.25rem;margin:1.5rem 0;
+  font-size:13px;line-height:1.75;
+}
+.infobox.blue{border-color:#3b82f6;background:var(--blue-bg);color:var(--blue);}
+.infobox.green{border-color:#22c55e;background:var(--green-bg);color:var(--green);}
+.infobox.amber{border-color:#f59e0b;background:var(--amber-bg);color:var(--amber);}
+.infobox.red{border-color:var(--accent);background:var(--accent-bg);color:var(--accent);}
+.infobox strong{display:block;font-weight:500;margin-bottom:3px;font-size:12px;letter-spacing:0.03em;}
+
+/* ── TABLES ── */
+.prd-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:13px;}
+.prd-table th{
+  background:var(--ink);color:#fff;font-family:'IBM Plex Mono',monospace;
+  font-size:9px;letter-spacing:0.1em;text-transform:uppercase;font-weight:400;
+  padding:10px 14px;text-align:left;
+}
+.prd-table td{
+  padding:10px 14px;border-bottom:1px solid var(--rule);color:var(--ink2);
+  vertical-align:top;line-height:1.6;
+}
+.prd-table tr:last-child td{border-bottom:none;}
+.prd-table tr:hover td{background:var(--bg2);}
+
+/* ── PRIORITY BADGES ── */
+.badge{
+  display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9px;
+  letter-spacing:0.1em;text-transform:uppercase;padding:2px 7px;border-radius:2px;
+  font-weight:500;
+}
+.badge-p0{background:#fde8e8;color:#c0392b;border:1px solid #f5b7b7;}
+.badge-p1{background:#fdf3e3;color:#935600;border:1px solid #fad7a0;}
+.badge-p2{background:#eaf4fb;color:#1a5276;border:1px solid #aed6f1;}
+.badge-p3{background:#f4f4f4;color:#666;border:1px solid #ddd;}
+.badge-must{background:#e8f8f5;color:#1e8449;border:1px solid #a9dfbf;}
+.badge-should{background:#fef9e7;color:#7d6608;border:1px solid #f9e79f;}
+.badge-nice{background:#f4ecf7;color:#6c3483;border:1px solid #d2b4de;}
+.badge-new{background:#e8f8f5;color:#1e8449;border:1px solid #a9dfbf;}
+.badge-core{background:#fdebd0;color:#a04000;border:1px solid #f0b27a;}
+
+/* ── USER STORY CARDS ── */
+.story-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin:1rem 0;}
+.story-item{
+  background:var(--bg2);border:1px solid var(--rule);
+  padding:0.85rem 1.1rem;font-size:13px;color:var(--ink2);line-height:1.6;
+  display:flex;gap:10px;align-items:flex-start;
+}
+.story-item::before{
+  content:'US';font-family:'IBM Plex Mono',monospace;font-size:8px;
+  color:var(--muted);letter-spacing:0.05em;min-width:18px;margin-top:2px;
+}
+
+/* ── FEATURE CARDS ── */
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:1.5rem 0;}
+.feature-card{background:var(--bg);padding:1.4rem;transition:background 0.15s;}
+.feature-card:hover{background:var(--bg2);}
+.feature-card .fc-tag{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;
+}
+.feature-card .fc-title{
+  font-family:'Noto Serif SC',serif;font-size:15px;font-weight:600;
+  color:var(--ink);margin-bottom:0.5rem;
+}
+.feature-card .fc-desc{font-size:12px;color:var(--ink3);line-height:1.7;margin-bottom:0.75rem;}
+.feature-card ul{list-style:none;}
+.feature-card ul li{font-size:12px;color:var(--muted);padding-left:12px;position:relative;line-height:1.65;margin-bottom:2px;}
+.feature-card ul li::before{content:'–';position:absolute;left:0;color:var(--rule2);}
+
+/* ── FLOW DIAGRAM (CSS) ── */
+.flow{display:flex;flex-direction:column;gap:0;margin:1.5rem 0;}
+.flow-step{
+  display:flex;align-items:flex-start;gap:1rem;padding:1rem 0;
+  border-left:1px solid var(--rule);margin-left:16px;padding-left:1.5rem;
+  position:relative;
+}
+.flow-step::before{
+  content:'';position:absolute;left:-5px;top:1.25rem;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--ink3);
+}
+.flow-step.trigger::before{background:var(--accent);border-color:var(--accent);}
+.flow-step.end::before{background:var(--ink);border-color:var(--ink);}
+.flow-step-num{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);
+  min-width:20px;margin-top:2px;
+}
+.flow-step-content strong{
+  display:block;font-size:13px;font-weight:500;color:var(--ink);margin-bottom:2px;
+}
+.flow-step-content span{font-size:12px;color:var(--muted);}
+
+/* ── DATA MODEL ── */
+.schema-block{
+  background:var(--ink);color:#fff;padding:1.5rem;margin:1.5rem 0;
+  font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.9;
+  overflow-x:auto;
+}
+.schema-block .sch-type{color:#7fb3d3;}
+.schema-block .sch-key{color:#a9cce3;}
+.schema-block .sch-val{color:#a9dfbf;}
+.schema-block .sch-comment{color:rgba(255,255,255,0.3);font-style:italic;}
+.schema-block .sch-head{color:rgba(255,255,255,0.6);margin-bottom:8px;font-size:10px;letter-spacing:0.1em;}
+
+/* ── METRICS TABLE ── */
+.metric-row{display:flex;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:1.25rem 0;}
+.metric-cell{
+  flex:1;background:var(--bg);padding:1.25rem;text-align:center;
+}
+.metric-cell .m-val{
+  font-family:'Noto Serif SC',serif;font-size:26px;font-weight:700;
+  color:var(--ink);line-height:1;margin-bottom:4px;
+}
+.metric-cell .m-label{font-size:11px;color:var(--muted);line-height:1.5;}
+
+/* ── REQUIREMENT LIST ── */
+.req-list{list-style:none;margin:1rem 0;}
+.req-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:0.65rem 0;border-bottom:1px solid var(--rule);
+  font-size:13px;color:var(--ink2);line-height:1.6;
+}
+.req-list li:last-child{border-bottom:none;}
+.req-list li .req-id{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);
+  min-width:44px;margin-top:2px;letter-spacing:0.05em;
+}
+
+/* ── ROADMAP ── */
+.roadmap-table{width:100%;margin:1.5rem 0;border-collapse:collapse;}
+.roadmap-table th{
+  background:var(--bg2);font-family:'IBM Plex Mono',monospace;font-size:9px;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);font-weight:400;
+  padding:8px 14px;text-align:left;border-bottom:2px solid var(--rule);
+}
+.roadmap-table td{
+  padding:10px 14px;border-bottom:1px solid var(--rule);font-size:13px;
+  color:var(--ink2);vertical-align:top;line-height:1.65;
+}
+.phase-cell{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;
+  white-space:nowrap;
+}
+.phase-1{color:var(--accent);}
+.phase-2{color:var(--blue);}
+.phase-3{color:var(--green);}
+
+/* ── PERSONA CARD ── */
+.persona-card{
+  border:1px solid var(--rule);padding:1.5rem;margin:1rem 0;
+  display:flex;gap:1.5rem;align-items:flex-start;background:var(--bg);
+}
+.persona-avatar{
+  width:52px;height:52px;min-width:52px;border-radius:50%;
+  background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;
+}
+.persona-info .name{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:2px;}
+.persona-info .role{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.08em;margin-bottom:8px;}
+.persona-info .desc{font-size:12px;color:var(--ink3);line-height:1.7;}
+.persona-goals{margin-top:8px;}
+.persona-goals li{font-size:12px;color:var(--muted);margin-left:16px;line-height:1.6;}
+
+/* ── TOC ── */
+.toc{background:var(--bg2);border:1px solid var(--rule);padding:1.5rem 2rem;margin:2rem 0;}
+.toc-title{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;}
+.toc ol{margin-left:1.2rem;}
+.toc li{font-size:13px;color:var(--ink3);padding:2px 0;line-height:1.6;}
+.toc a{color:var(--ink3);text-decoration:none;}
+.toc a:hover{color:var(--ink);}
+.toc .sub{margin-left:1rem;font-size:12px;color:var(--muted);}
+
+/* ── CHANGE LOG ── */
+.changelog{font-size:12px;}
+.changelog tr td:first-child{font-family:'IBM Plex Mono',monospace;white-space:nowrap;color:var(--muted);}
+
+/* ── INTERFACE WIREFRAME ── */
+.wireframe{
+  border:1px solid var(--rule);background:var(--bg2);
+  padding:1.5rem;margin:1.5rem 0;font-size:12px;color:var(--muted);
+}
+.wireframe .wf-title{
+  font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:1rem;
+  padding-bottom:8px;border-bottom:1px solid var(--rule);
+}
+.wf-row{display:flex;gap:8px;margin-bottom:8px;}
+.wf-block{background:var(--bg3);border:1px dashed var(--rule2);padding:8px 10px;flex:1;font-size:11px;color:var(--muted);text-align:center;}
+.wf-block.tall{min-height:80px;display:flex;align-items:center;justify-content:center;}
+.wf-block.dark{background:var(--ink);color:rgba(255,255,255,0.3);border-color:var(--ink);}
+.wf-block.accent{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .sidebar{display:none;}
+  .main{margin-left:0;}
+  .content{padding:2rem 1.5rem 4rem;}
+  .feature-grid{grid-template-columns:1fr;}
+  .metric-row{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-dot"></span>
+    ContentHub
+    <span class="header-tag">PRD v1.0</span>
+  </div>
+  <div class="meta">
+    <span>内容智能中枢</span>
+    <span>2025 · CONFIDENTIAL</span>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="nav-section">
+    <span class="nav-section-label">文档信息</span>
+    <a class="nav-link active" href="#cover"><span class="num">00</span>封面与版本</a>
+    <a class="nav-link" href="#overview"><span class="num">01</span>产品概述</a>
+  </div>
+  <div class="nav-section">
+    <span class="nav-section-label">背景与目标</span>
+    <a class="nav-link" href="#background"><span class="num">02</span>背景与问题</a>
+    <a class="nav-link" href="#users"><span class="num">03</span>用户与场景</a>
+    <a class="nav-link" href="#goals"><span class="num">04</span>产品目标</a>
+  </div>
+  <div class="nav-section">
+    <span class="nav-section-label">功能需求</span>
+    <a class="nav-link" href="#ia"><span class="num">05</span>信息架构</a>
+    <a class="nav-link" href="#L1"><span class="num">06</span>内容采集层</a>
+    <a class="nav-link" href="#L2"><span class="num">07</span>内容资产中台</a>
+    <a class="nav-link" href="#L3"><span class="num">08</span>AI 优化引擎</a>
+    <a class="nav-link" href="#L4"><span class="num">09</span>多渠道分发层</a>
+    <a class="nav-link" href="#L5"><span class="num">10</span>监测反馈层</a>
+    <a class="nav-link" href="#L6"><span class="num">11</span>数据分析模块</a>
+  </div>
+  <div class="nav-section">
+    <span class="nav-section-label">技术与设计</span>
+    <a class="nav-link" href="#datamodel"><span class="num">12</span>数据模型</a>
+    <a class="nav-link" href="#api"><span class="num">13</span>接口设计</a>
+    <a class="nav-link" href="#ux"><span class="num">14</span>交互规范</a>
+    <a class="nav-link" href="#tech"><span class="num">15</span>技术方案</a>
+  </div>
+  <div class="nav-section">
+    <span class="nav-section-label">规划</span>
+    <a class="nav-link" href="#nfr"><span class="num">16</span>非功能需求</a>
+    <a class="nav-link" href="#roadmap"><span class="num">17</span>迭代路线图</a>
+    <a class="nav-link" href="#risks"><span class="num">18</span>风险与假设</a>
+    <a class="nav-link" href="#appendix"><span class="num">19</span>附录</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- 00 封面 -->
+<div id="cover" class="cover-block">
+  <div class="doc-tag">Product Requirements Document · 产品需求文档</div>
+  <h1>ContentHub<br>内容智能中枢</h1>
+  <div class="subtitle">面向内容营销服务商的企业内容资产管理与 GEO/SEO 智能优化平台完整产品需求文档</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><div class="label">文档版本</div><div class="val">v1.0 · DRAFT</div></div>
+    <div class="cover-meta-item"><div class="label">产品负责人</div><div class="val">Bruce</div></div>
+    <div class="cover-meta-item"><div class="label">创建日期</div><div class="val">2025</div></div>
+    <div class="cover-meta-item"><div class="label">目标发布</div><div class="val">Phase 1 MVP · 2025 Q3</div></div>
+    <div class="cover-meta-item"><div class="label">状态</div><div class="val">待评审</div></div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- TOC -->
+<div class="toc">
+  <div class="toc-title">目录 Table of Contents</div>
+  <ol>
+    <li><a href="#overview">01 · 产品概述</a></li>
+    <li><a href="#background">02 · 背景与问题定义</a></li>
+    <li><a href="#users">03 · 用户与使用场景</a></li>
+    <li><a href="#goals">04 · 产品目标与成功指标</a></li>
+    <li><a href="#ia">05 · 信息架构与功能总览</a></li>
+    <li><a href="#L1">06 · 内容采集层功能需求</a></li>
+    <li><a href="#L2">07 · 内容资产中台功能需求</a></li>
+    <li><a href="#L3">08 · AI 优化引擎功能需求</a></li>
+    <li><a href="#L4">09 · 多渠道分发层功能需求</a></li>
+    <li><a href="#L5">10 · 监测反馈层功能需求</a></li>
+    <li><a href="#L6">11 · 数据分析模块功能需求</a></li>
+    <li><a href="#datamodel">12 · 数据模型设计</a></li>
+    <li><a href="#api">13 · 接口设计规范</a></li>
+    <li><a href="#ux">14 · 交互与设计规范</a></li>
+    <li><a href="#tech">15 · 技术选型方案</a></li>
+    <li><a href="#nfr">16 · 非功能性需求</a></li>
+    <li><a href="#roadmap">17 · 迭代路线图</a></li>
+    <li><a href="#risks">18 · 风险与假设</a></li>
+    <li><a href="#appendix">19 · 附录与变更记录</a></li>
+  </ol>
+</div>
+
+<!-- ════════════════════════════════════ -->
+<!-- 01 产品概述 -->
+<!-- ════════════════════════════════════ -->
+<section id="overview" class="prd-section" style="padding-top:3rem;">
+  <div class="section-eyebrow">01 · Product Overview</div>
+  <h1 class="section-title">产品概述</h1>
+
+  <h2 class="sub-title">1.1 产品定义</h2>
+  <p>ContentHub 是一个面向内容营销服务商的<strong>内容智能管理平台</strong>。它将散落在微信公众号、小红书、官网博客、LinkedIn 等各平台的内容统一汇聚，通过 AI 优化引擎提升内容的传统搜索排名（SEO）与 AI 引擎可见性（GEO），并以数据分析闭环驱动持续的内容策略优化。</p>
+
+  <p>不同于 WordPress、Contentful 等传统 CMS 只关注内容发布，ContentHub 的核心价值在于：让企业的每一篇内容成为可管理、可优化、可量化价值的战略资产。</p>
+
+  <div class="infobox blue">
+    <strong>核心命题</strong>
+    当 ChatGPT 和 Perplexity 成为用户的第一个搜索入口，企业内容必须同时赢得传统搜索引擎和 AI 大模型的"引用信任"。ContentHub 是唯一同时针对 SEO 和 GEO 做系统性优化的内容管理平台。
+  </div>
+
+  <h2 class="sub-title">1.2 产品定位</h2>
+  <table class="prd-table">
+    <thead><tr><th>维度</th><th>描述</th></tr></thead>
+    <tbody>
+      <tr><td>目标用户</td><td>为企业客户提供内容营销服务的服务商、超级个体操盘者、中小企业市场部门</td></tr>
+      <tr><td>核心场景</td><td>多客户内容资产统一管理、GEO/SEO 优化、内容效果追踪、ROI 报告生成</td></tr>
+      <tr><td>差异化优势</td><td>GEO 引用优化（市面唯一）、AI 策略建议引擎、面向服务商的多客户工作区</td></tr>
+      <tr><td>商业模式</td><td>SaaS 订阅制，按管理客户数量计费</td></tr>
+      <tr><td>竞品对标</td><td>Contentful（传统 CMS）、Semrush（SEO 工具）、Buffer（分发工具）——ContentHub 是三者的垂直整合</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">1.3 系统架构总览</h2>
+  <p>ContentHub 采用六层架构，以内容资产中台（L2）为核心，向上连接内容采集，向下依次驱动优化、分发、监测与分析，形成完整的内容运营闭环。</p>
+
+  <div class="metric-row">
+    <div class="metric-cell"><div class="m-val">6</div><div class="m-label">系统层级</div></div>
+    <div class="metric-cell"><div class="m-val">19</div><div class="m-label">核心功能模块</div></div>
+    <div class="metric-cell"><div class="m-val">3</div><div class="m-label">迭代阶段</div></div>
+    <div class="metric-cell"><div class="m-val">MVP</div><div class="m-label">首期交付目标</div></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 02 背景 -->
+<!-- ════════════════════════════════════ -->
+<section id="background" class="prd-section">
+  <div class="section-eyebrow">02 · Background</div>
+  <h1 class="section-title">背景与问题定义</h1>
+
+  <h2 class="sub-title">2.1 市场背景</h2>
+  <p>内容营销已成为跨境电商、B2B 企业、品牌建设的核心增长手段。与此同时，搜索行为正在发生根本性变化：</p>
+  <ul class="req-list">
+    <li><span class="req-id">BG-01</span>据 Salesforce 2024 年报告，68% 的消费者搜索行为已转向 AI 引擎（ChatGPT、Perplexity、Gemini 等）</li>
+    <li><span class="req-id">BG-02</span>传统 SEO 工具无法追踪和优化"AI 引擎如何描述品牌"这一新型可见性维度</li>
+    <li><span class="req-id">BG-03</span>内容营销服务商普遍面临"多平台内容分散、价值难以量化、策略依赖经验"三大痛点</li>
+    <li><span class="req-id">BG-04</span>目前市面上没有任何 CMS 产品专门针对 GEO（生成式引擎优化）提供系统性支持</li>
+  </ul>
+
+  <h2 class="sub-title">2.2 核心痛点分析</h2>
+  <table class="prd-table">
+    <thead><tr><th>痛点</th><th>具体表现</th><th>影响程度</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>内容散落，难以统一管理</strong></td>
+        <td>微信、小红书、官网、海外平台各自独立，内容无法跨平台检索、复用和迭代，大量优质内容"沉没"在各平台后台</td>
+        <td><span class="badge badge-p0">P0 · 核心</span></td>
+      </tr>
+      <tr>
+        <td><strong>GEO 时代的可见性盲区</strong></td>
+        <td>企业无法知道 AI 引擎如何描述自己的品牌，更没有手段系统性地影响 AI 给出的答案</td>
+        <td><span class="badge badge-p0">P0 · 差异化</span></td>
+      </tr>
+      <tr>
+        <td><strong>内容价值难以量化</strong></td>
+        <td>内容营销 ROI 一直是服务商向客户证明价值的难题，缺乏统一数据口径和报告能力</td>
+        <td><span class="badge badge-p1">P1 · 重要</span></td>
+      </tr>
+      <tr>
+        <td><strong>优化依赖经验而非数据</strong></td>
+        <td>内容策略调整多依靠主观判断，缺少系统性的关键词、主题、发布时机分析</td>
+        <td><span class="badge badge-p1">P1 · 重要</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">2.3 种子客户验证：准仓海外仓案例</h2>
+  <div class="infobox amber">
+    <strong>种子客户背景</strong>
+    准仓海外仓（Zhuncang）是国内领先的跨境电商海外仓服务商，内容营销需求包括：微信公众号运营、行业知识科普、品牌建设、获客转化。目前内容散落各平台，无统一管理，无数据支撑。作为 MVP 阶段的种子客户，准仓将验证核心产品假设。
+  </div>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 03 用户 -->
+<!-- ════════════════════════════════════ -->
+<section id="users" class="prd-section">
+  <div class="section-eyebrow">03 · Users & Scenarios</div>
+  <h1 class="section-title">用户与使用场景</h1>
+
+  <h2 class="sub-title">3.1 用户画像</h2>
+
+  <div class="persona-card">
+    <div class="persona-avatar">超</div>
+    <div class="persona-info">
+      <div class="name">超级个体操盘者（主要用户）</div>
+      <div class="role">Content Marketing Operator · Primary</div>
+      <div class="desc">同时服务 3–10 个企业客户，独立负责内容策略、创作、发布、数据分析全链路。使用 AI 工具替代传统团队，追求高效率和规模化交付。代表人物：Bruce（内容营销服务商）。</div>
+      <ul class="persona-goals">
+        <li>一个后台管理所有客户内容，减少平台切换成本</li>
+        <li>用数据向客户证明内容价值，提高续费率</li>
+        <li>第一时间掌握 GEO 可见性优势，建立竞争壁垒</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="persona-card">
+    <div class="persona-avatar">企</div>
+    <div class="persona-info">
+      <div class="name">企业内容营销负责人（次要用户）</div>
+      <div class="role">In-house Content Marketing Manager · Secondary</div>
+      <div class="desc">负责企业自有内容运营，团队规模 2–5 人，需要跨部门协作审核流程，关注内容对业务指标的直接贡献。</div>
+      <ul class="persona-goals">
+        <li>建立内容审核与发布工作流</li>
+        <li>量化内容对线索和营收的贡献</li>
+        <li>在竞争激烈的行业中获得搜索可见性</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="persona-card">
+    <div class="persona-avatar">客</div>
+    <div class="persona-info">
+      <div class="name">终端企业客户（查看者角色）</div>
+      <div class="role">End Client · Viewer Role</div>
+      <div class="desc">内容营销服务的购买方，定期查看内容 ROI 报告，关注内容是否带来了可量化的商业价值。不参与日常操作，仅查看报告和看板。</div>
+      <ul class="persona-goals">
+        <li>直观了解内容营销的投资回报</li>
+        <li>了解品牌在 AI 引擎中的形象与声誉</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sub-title">3.2 核心使用场景</h2>
+  <table class="prd-table">
+    <thead><tr><th>场景</th><th>触发条件</th><th>主要流程</th><th>成功标准</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>新内容入库</strong></td>
+        <td>撰写完成一篇新内容</td>
+        <td>上传/同步 → 自动标签 → SEO/GEO评分 → 入库</td>
+        <td>&lt;3分钟完成全流程入库</td>
+      </tr>
+      <tr>
+        <td><strong>内容优化</strong></td>
+        <td>准备优化已有内容</td>
+        <td>查看评分 → 获取AI建议 → 编辑修改 → 重新评分</td>
+        <td>评分可见提升</td>
+      </tr>
+      <tr>
+        <td><strong>多平台分发</strong></td>
+        <td>内容审核通过准备发布</td>
+        <td>选择平台 → 平台适配 → 客户审核 → 一键发布</td>
+        <td>单次操作覆盖所有选定平台</td>
+      </tr>
+      <tr>
+        <td><strong>月度客户报告</strong></td>
+        <td>每月月底</td>
+        <td>系统自动汇聚数据 → 生成报告 → 导出/分享</td>
+        <td>30分钟内生成可交付报告</td>
+      </tr>
+      <tr>
+        <td><strong>GEO监测巡检</strong></td>
+        <td>每周自动触发</td>
+        <td>探针查询 → 记录结果 → 对比历史 → 异常预警</td>
+        <td>自动完成，异常5分钟内推送</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 04 目标 -->
+<!-- ════════════════════════════════════ -->
+<section id="goals" class="prd-section">
+  <div class="section-eyebrow">04 · Goals & Metrics</div>
+  <h1 class="section-title">产品目标与成功指标</h1>
+
+  <h2 class="sub-title">4.1 业务目标</h2>
+  <ul class="req-list">
+    <li><span class="req-id">BIZ-01</span>Phase 1（MVP）：跑通从内容录入到效果追踪的完整单客户流程，验证核心价值假设</li>
+    <li><span class="req-id">BIZ-02</span>Phase 2（Beta）：上线 GEO 优化模块，服务 3–5 个付费客户，月收入达到 ¥3,000+</li>
+    <li><span class="req-id">BIZ-03</span>Phase 3（GA）：SaaS 化上线，月收入目标 ¥20,000，客户留存率 &gt; 80%</li>
+  </ul>
+
+  <h2 class="sub-title">4.2 产品成功指标（OKR）</h2>
+  <table class="prd-table">
+    <thead><tr><th>目标（O）</th><th>关键结果（KR）</th><th>衡量周期</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>内容管理效率大幅提升</td>
+        <td>内容入库时间 &lt; 3分钟；内容检索成功率 &gt; 95%；跨平台内容复用率提升 50%</td>
+        <td>月度</td>
+      </tr>
+      <tr>
+        <td>GEO 可见性显著改善</td>
+        <td>核心关键词 AI 引用率提升 &gt; 30%；AI 描述准确率 &gt; 85%</td>
+        <td>季度</td>
+      </tr>
+      <tr>
+        <td>SEO 效果可量化</td>
+        <td>目标关键词排名提升；自然搜索流量月环比增长 &gt; 10%</td>
+        <td>月度</td>
+      </tr>
+      <tr>
+        <td>内容价值可向客户证明</td>
+        <td>ROI 报告生成时间 &lt; 30分钟；客户满意度 NPS &gt; 50</td>
+        <td>月度</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 05 IA -->
+<!-- ════════════════════════════════════ -->
+<section id="ia" class="prd-section">
+  <div class="section-eyebrow">05 · Information Architecture</div>
+  <h1 class="section-title">信息架构与功能总览</h1>
+
+  <h2 class="sub-title">5.1 功能优先级总览</h2>
+  <table class="prd-table">
+    <thead><tr><th>层级</th><th>模块</th><th>核心功能</th><th>MVP</th><th>Phase2</th><th>Phase3</th></tr></thead>
+    <tbody>
+      <tr><td>L1</td><td>内容采集</td><td>手动上传、平台同步</td><td><span class="badge badge-must">必须</span></td><td>API 自动同步</td><td>全平台覆盖</td></tr>
+      <tr><td>L2</td><td>资产中台</td><td>统一内容库、标签体系</td><td><span class="badge badge-must">必须</span></td><td>版本管理</td><td>品牌知识库</td></tr>
+      <tr><td>L3</td><td>优化引擎</td><td>基础 SEO 检测</td><td><span class="badge badge-must">必须</span></td><td>GEO 优化</td><td>自动 Schema</td></tr>
+      <tr><td>L4</td><td>分发层</td><td>手动发布记录</td><td><span class="badge badge-should">应该</span></td><td>多平台一键发</td><td>审核工作流</td></tr>
+      <tr><td>L5</td><td>监测层</td><td>—</td><td>—</td><td><span class="badge badge-must">必须</span></td><td>实时预警</td></tr>
+      <tr><td>L6</td><td>数据分析</td><td>基础效果看板</td><td><span class="badge badge-must">必须</span></td><td>GEO 分析</td><td>AI 策略引擎</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">5.2 导航结构</h2>
+  <div class="wireframe">
+    <div class="wf-title">主导航结构（侧边栏）</div>
+    <div class="wf-row">
+      <div class="wf-block dark" style="flex:0 0 180px;">全局导航<br><small>仪表盘 / 内容库 / 优化 / 分发 / 监测 / 分析 / 设置</small></div>
+      <div class="wf-block tall" style="flex:1;">主内容区域<br><small>根据导航切换对应功能模块</small></div>
+    </div>
+    <div class="wf-row">
+      <div class="wf-block accent" style="flex:1;">客户工作区切换器<br><small>顶部下拉：准仓 / 客户B / 全局视图</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 06 L1 采集 -->
+<!-- ════════════════════════════════════ -->
+<section id="L1" class="prd-section">
+  <div class="section-eyebrow">06 · Layer 1 · Content Ingestion</div>
+  <h1 class="section-title">内容采集层功能需求</h1>
+
+  <div class="infobox blue"><strong>层级目标</strong>将分散在各平台的内容统一汇聚入库，标准化为系统内的"内容单元"，是整个系统的数据入口。</div>
+
+  <h2 class="sub-title">6.1 用户故事</h2>
+  <ul class="story-list">
+    <li>作为内容运营者，我希望能手动上传 Markdown / Word / PDF 文件，以便快速将已有内容入库</li>
+    <li>作为内容运营者，我希望能通过链接导入微信公众号文章，以便避免重复粘贴内容</li>
+    <li>作为内容运营者，我希望系统能自动识别内容类型和基础元数据，以便减少手动填写工作</li>
+    <li>作为内容运营者，我希望批量导入历史内容，以便快速建立内容资产库</li>
+  </ul>
+
+  <h2 class="sub-title">6.2 功能需求详细</h2>
+
+  <h3 class="sub-sub">6.2.1 手动上传（MVP）</h3>
+  <ul class="req-list">
+    <li><span class="req-id">L1-01</span>支持上传格式：.md、.docx、.txt、.pdf；单文件上限 10MB</li>
+    <li><span class="req-id">L1-02</span>支持纯文本粘贴输入（富文本编辑器）</li>
+    <li><span class="req-id">L1-03</span>上传后自动提取：标题、正文、字数、图片数量</li>
+    <li><span class="req-id">L1-04</span>支持批量上传，单次最多 20 个文件，队列处理</li>
+    <li><span class="req-id">L1-05</span>上传完成后显示处理状态：提取中 / 标注中 / 已入库</li>
+  </ul>
+
+  <h3 class="sub-sub">6.2.2 链接导入（MVP）</h3>
+  <ul class="req-list">
+    <li><span class="req-id">L1-06</span>支持通过 URL 导入：微信公众号文章（需用户粘贴链接）、普通网页文章</li>
+    <li><span class="req-id">L1-07</span>自动提取页面正文，过滤导航、广告等非内容区域</li>
+    <li><span class="req-id">L1-08</span>自动记录来源平台和原始 URL</li>
+    <li><span class="req-id">L1-09</span>导入失败时给出明确错误提示（权限不足/页面无法访问等）</li>
+  </ul>
+
+  <h3 class="sub-sub">6.2.3 平台 API 同步（Phase 2）</h3>
+  <ul class="req-list">
+    <li><span class="req-id">L1-10</span>对接微信公众号开放平台 API，支持自动同步最新文章</li>
+    <li><span class="req-id">L1-11</span>同步频率：每日自动同步一次，支持手动触发</li>
+    <li><span class="req-id">L1-12</span>同步记录：记录每次同步时间、同步数量、失败原因</li>
+    <li><span class="req-id">L1-13</span>支持配置同步过滤规则（指定标签/时间范围/关键词）</li>
+  </ul>
+
+  <h3 class="sub-sub">6.2.4 内容单元标准化</h3>
+  <ul class="req-list">
+    <li><span class="req-id">L1-14</span>所有来源内容统一转换为系统内容单元格式（见数据模型章节）</li>
+    <li><span class="req-id">L1-15</span>保留原始格式快照，便于对比查看</li>
+    <li><span class="req-id">L1-16</span>重复内容检测：相同 URL 或高度相似内容（相似度 &gt; 90%）给出提示</li>
+  </ul>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 07 L2 资产中台 -->
+<!-- ════════════════════════════════════ -->
+<section id="L2" class="prd-section">
+  <div class="section-eyebrow">07 · Layer 2 · Asset Hub</div>
+  <h1 class="section-title">内容资产中台功能需求</h1>
+
+  <div class="infobox blue"><strong>层级目标</strong>系统的核心数据层。统一存储、组织、管理所有内容资产，为上层优化和下层分析提供可靠的数据基础。</div>
+
+  <h2 class="sub-title">7.1 统一内容库</h2>
+  <ul class="req-list">
+    <li><span class="req-id">L2-01</span>内容列表视图：支持列表/卡片两种视图切换</li>
+    <li><span class="req-id">L2-02</span>列表展示字段：标题、来源平台、发布日期、字数、标签、SEO评分、GEO评分、状态</li>
+    <li><span class="req-id">L2-03</span>全文搜索：支持按标题、正文内容关键词搜索，结果高亮显示</li>
+    <li><span class="req-id">L2-04</span>多维筛选：按平台、标签、时间范围、内容类型、评分范围筛选，支持条件组合</li>
+    <li><span class="req-id">L2-05</span>排序：按发布时间、创建时间、SEO评分、GEO评分、浏览量排序</li>
+    <li><span class="req-id">L2-06</span>内容详情页：展示完整内容、所有元数据、评分详情、历史版本、关联内容</li>
+    <li><span class="req-id">L2-07</span>内容编辑：支持在系统内直接编辑内容，编辑后触发重新评分</li>
+    <li><span class="req-id">L2-08</span>内容删除：软删除，30天内可恢复</li>
+  </ul>
+
+  <h2 class="sub-title">7.2 标签体系</h2>
+  <h3 class="sub-sub">7.2.1 自动标签（AI 自动生成）</h3>
+  <ul class="req-list">
+    <li><span class="req-id">L2-09</span>内容主题标签：AI 自动分析内容，生成 3–5 个主题标签（如：海外仓、清关、亚马逊）</li>
+    <li><span class="req-id">L2-10</span>搜索意图标签：信息型 / 导航型 / 交易型 / 商业调查型</li>
+    <li><span class="req-id">L2-11</span>内容类型标签：知识科普 / 案例分享 / 产品介绍 / 行业分析 / 操作指南</li>
+    <li><span class="req-id">L2-12</span>关键词标签：AI 提取内容中的核心关键词（最多 10 个）</li>
+  </ul>
+  <h3 class="sub-sub">7.2.2 手动标签</h3>
+  <ul class="req-list">
+    <li><span class="req-id">L2-13</span>支持手动添加/删除/修改标签</li>
+    <li><span class="req-id">L2-14</span>标签管理：查看所有标签及其使用数量，支持合并、重命名标签</li>
+    <li><span class="req-id">L2-15</span>客户专属标签：为不同客户设置独立标签命名空间</li>
+  </ul>
+
+  <h2 class="sub-title">7.3 版本管理（Phase 2）</h2>
+  <ul class="req-list">
+    <li><span class="req-id">L2-16</span>每次内容编辑自动生成版本快照，保留最近 10 个版本</li>
+    <li><span class="req-id">L2-17</span>版本对比视图：高亮显示两版本之间的差异</li>
+    <li><span class="req-id">L2-18</span>版本回滚：支持将内容恢复到任意历史版本</li>
+    <li><span class="req-id">L2-19</span>内容复用：基于已有内容一键创建衍生版本（适配不同平台的改写版）</li>
+  </ul>
+
+  <h2 class="sub-title">7.4 品牌知识库（Phase 2）</h2>
+  <div class="infobox green"><strong>战略价值</strong>品牌知识库是 GEO 优化的基础资产。AI 引擎倾向于引用有明确立场、权威数据支撑的内容。系统性沉淀品牌知识库，是持续提升 GEO 可见性的长期投资。</div>
+  <ul class="req-list">
+    <li><span class="req-id">L2-20</span>核心 Q&A 库：记录品牌最常被问及的问题及官方标准答案</li>
+    <li><span class="req-id">L2-21</span>品牌数据库：记录公司核心数据、里程碑、案例数据（可被内容引用）</li>
+    <li><span class="req-id">L2-22</span>品牌立场库：记录品牌对行业核心议题的官方立场与观点</li>
+    <li><span class="req-id">L2-23</span>关键词词汇表：定义品牌专有名词、产品名称的标准写法和解释</li>
+    <li><span class="req-id">L2-24</span>知识库内容自动关联到相关内容，优化写作建议时优先调用</li>
+  </ul>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 08 L3 优化引擎 -->
+<!-- ════════════════════════════════════ -->
+<section id="L3" class="prd-section">
+  <div class="section-eyebrow">08 · Layer 3 · AI Optimization Engine</div>
+  <h1 class="section-title">AI 优化引擎功能需求</h1>
+
+  <div class="infobox blue"><strong>层级目标</strong>SEO 与 GEO 双线优化。不仅做传统关键词与结构优化，更针对 AI 引擎的引用逻辑提升内容"可信度"与"可引用性"。</div>
+
+  <h2 class="sub-title">8.1 SEO 检测与优化（MVP）</h2>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="fc-tag">基础检测</div>
+      <div class="fc-title">关键词优化分析</div>
+      <div class="fc-desc">检测内容中关键词的分布、密度和覆盖情况</div>
+      <ul>
+        <li>目标关键词出现频次与分布位置</li>
+        <li>关键词自然度评估（避免堆砌）</li>
+        <li>长尾关键词覆盖建议</li>
+        <li>关键词在标题/H2/正文中的分布</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-tag">结构检测</div>
+      <div class="fc-title">内容结构分析</div>
+      <div class="fc-desc">评估内容的结构合理性和可读性</div>
+      <ul>
+        <li>标题层级结构（H1/H2/H3）检测</li>
+        <li>段落长度与可读性评分</li>
+        <li>内部链接建议</li>
+        <li>Meta 描述质量评估</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-tag">综合评分</div>
+      <div class="fc-title">SEO 综合评分</div>
+      <div class="fc-desc">输出 0–100 的 SEO 综合得分，标注各维度失分项</div>
+      <ul>
+        <li>总分及各维度分项得分</li>
+        <li>与同类内容的横向对比</li>
+        <li>历史评分趋势</li>
+        <li>优先级改进建议列表</li>
+      </ul>
+    </div>
+    <div class="feature-card">
+      <div class="fc-tag">AI 建议</div>
+      <div class="fc-title">SEO 优化建议</div>
+      <div class="fc-desc">基于 AI 生成具体可执行的优化建议</div>
+      <ul>
+        <li>标题优化建议（提供 3 个备选）</li>
+        <li>段落改写建议（标注具体段落）</li>
+        <li>补充内容建议（缺少的关键信息）</li>
+        <li>一键应用建议并查看效果对比</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sub-title">8.2 GEO 引用优化（Phase 2）</h2>
+
+  <div class="infobox amber">
+    <strong>GEO 优化原理</strong>
+    AI 引擎（ChatGPT、Perplexity 等）在生成答案时，倾向于引用以下特征的内容：有明确立场与数据支撑、结构清晰可被解析（如 FAQ、列表、定义段落）、在该主题领域有一致的内容积累、具有权威信号（被引用、有数据来源）。GEO 优化引擎针对这些特征系统性改善内容。
+  </div>
+
+  <ul class="req-list">
+    <li><span class="req-id">L3-01</span>GEO 可引用性评分（0–100）：综合评估内容被 AI 引擎引用的可能性</li>
+    <li><span class="req-id">L3-02</span>权威度信号检测：是否包含数据引用、来源标注、专家观点</li>
+    <li><span class="req-id">L3-03</span>结构可解析性：检测是否有清晰的定义段落、FAQ 格式、列表结构</li>
+    <li><span class="req-id">L3-04</span>立场明确度：AI 评估内容是否有明确可引用的核心观点</li>
+    <li><span class="req-id">L3-05</span>GEO 改写建议：将普通段落改写为更易被 AI 引用的格式（FAQ / 定义式 / 数据支撑式）</li>
+    <li><span class="req-id">L3-06</span>竞争性分析：同一主题下，哪类内容在 AI 搜索中被优先引用</li>
+  </ul>
+
+  <h2 class="sub-title">8.3 结构化数据（Schema）自动生成（Phase 2）</h2>
+  <ul class="req-list">
+    <li><span class="req-id">L3-07</span>根据内容类型自动推荐适合的 Schema 类型（Article / FAQPage / HowTo / Product 等）</li>
+    <li><span class="req-id">L3-08</span>自动生成 JSON-LD 结构化数据代码，可直接复制嵌入页面</li>
+    <li><span class="req-id">L3-09</span>Schema 验证：检测生成的结构化数据是否符合 Google 规范</li>
+  </ul>
+
+  <h2 class="sub-title">8.4 内容综合评分系统</h2>
+  <table class="prd-table">
+    <thead><tr><th>评分维度</th><th>权重</th><th>评分项说明</th></tr></thead>
+    <tbody>
+      <tr><td>关键词优化</td><td>25%</td><td>目标词覆盖、自然密度、长尾词布局</td></tr>
+      <tr><td>内容结构</td><td>20%</td><td>标题层级、段落结构、可读性</td></tr>
+      <tr><td>GEO 可引用性</td><td>25%</td><td>权威度信号、结构可解析性、立场明确度</td></tr>
+      <tr><td>内容完整度</td><td>15%</td><td>内容深度、主题覆盖、字数合理性</td></tr>
+      <tr><td>技术 SEO</td><td>15%</td><td>Meta 信息、内部链接、图片 Alt</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 09 L4 分发 -->
+<!-- ════════════════════════════════════ -->
+<section id="L4" class="prd-section">
+  <div class="section-eyebrow">09 · Layer 4 · Distribution</div>
+  <h1 class="section-title">多渠道分发层功能需求</h1>
+
+  <div class="infobox blue"><strong>层级目标</strong>将优化后的内容高效分发到目标平台，支持客户审核工作流，确保跨平台内容的一致性与发布频率。</div>
+
+  <h2 class="sub-title">9.1 内容发布记录（MVP）</h2>
+  <ul class="req-list">
+    <li><span class="req-id">L4-01</span>手动记录内容在各平台的发布状态和链接</li>
+    <li><span class="req-id">L4-02</span>发布日历视图：按时间轴查看已发布和计划发布的内容</li>
+    <li><span class="req-id">L4-03</span>发布提醒：支持设置计划发布时间，到期邮件/系统通知提醒</li>
+  </ul>
+
+  <h2 class="sub-title">9.2 多平台一键发布（Phase 2）</h2>
+  <ul class="req-list">
+    <li><span class="req-id">L4-04</span>支持平台：微信公众号（通过草稿箱API）、企业官网博客（WordPress/自建）</li>
+    <li><span class="req-id">L4-05</span>平台适配：根据目标平台自动调整内容格式（图文排版、字符限制、标签格式）</li>
+    <li><span class="req-id">L4-06</span>发布前预览：在系统内预览内容在各平台的显示效果</li>
+    <li><span class="req-id">L4-07</span>发布失败处理：失败后给出明确原因，支持重试</li>
+  </ul>
+
+  <h2 class="sub-title">9.3 客户审核工作流（Phase 2）</h2>
+  <div class="flow">
+    <div class="flow-step trigger">
+      <div class="flow-step-num">01</div>
+      <div class="flow-step-content"><strong>内容创建/优化完成</strong><span>运营者将内容标记为"待审核"状态</span></div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">02</div>
+      <div class="flow-step-content"><strong>发送审核通知</strong><span>系统自动向客户联系人发送审核链接（邮件或微信）</span></div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">03</div>
+      <div class="flow-step-content"><strong>客户查看与反馈</strong><span>客户通过专属预览链接查看内容，可批注修改意见或直接通过</span></div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-step-num">04</div>
+      <div class="flow-step-content"><strong>修改或批准</strong><span>如有修改意见，运营者修改后重新提交；直接通过则进入发布队列</span></div>
+    </div>
+    <div class="flow-step end">
+      <div class="flow-step-num">05</div>
+      <div class="flow-step-content"><strong>一键多平台发布</strong><span>选择目标平台，确认后同步发布，系统记录发布结果</span></div>
+    </div>
+  </div>
+
+  <h2 class="sub-title">9.4 内容日历</h2>
+  <ul class="req-list">
+    <li><span class="req-id">L4-08</span>月视图和周视图切换，展示所有内容的计划和实际发布情况</li>
+    <li><span class="req-id">L4-09</span>各平台发布频率分析：识别发布节奏是否规律，给出优化建议</li>
+    <li><span class="req-id">L4-10</span>内容间隔检测：检测同一平台发布间隔，避免过于集中或稀疏</li>
+  </ul>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 10 L5 监测 -->
+<!-- ════════════════════════════════════ -->
+<section id="L5" class="prd-section">
+  <div class="section-eyebrow">10 · Layer 5 · Monitoring</div>
+  <h1 class="section-title">监测反馈层功能需求</h1>
+
+  <div class="infobox blue"><strong>层级目标</strong>持续监测品牌在 AI 引擎和传统搜索中的可见性变化，是 ContentHub 最核心的差异化功能层。</div>
+
+  <h2 class="sub-title">10.1 GEO 监测：AI 引用追踪</h2>
+
+  <div class="infobox amber">
+    <strong>技术实现原理</strong>
+    系统维护一个"探针问题库"——与客户业务相关的核心问题列表（如"跨境电商海外仓如何选择"、"亚马逊FBA和海外仓的区别"）。定期通过 API 向 ChatGPT、Perplexity 等 AI 引擎发起这些问题，记录 AI 的回答内容，检测是否引用了客户内容，分析引用的准确性和情感倾向。
+  </div>
+
+  <ul class="req-list">
+    <li><span class="req-id">L5-01</span>探针问题库：支持为每个客户配置 10–30 个核心探针问题，分类管理</li>
+    <li><span class="req-id">L5-02</span>自动查询：每周自动向配置的 AI 引擎发起探针查询（ChatGPT-4o、Perplexity）</li>
+    <li><span class="req-id">L5-03</span>引用检测：AI 分析回答内容，识别是否引用了客户内容（品牌名、数据点、观点）</li>
+    <li><span class="req-id">L5-04</span>引用质量评估：准确度评分（引用是否与客户实际立场一致）、情感倾向（正面/中性/负面）</li>
+    <li><span class="req-id">L5-05</span>引用趋势追踪：记录每次查询结果，展示引用率的历史变化趋势</li>
+    <li><span class="req-id">L5-06</span>异常预警：当 AI 引擎给出错误或负面描述时，立即推送预警通知</li>
+    <li><span class="req-id">L5-07</span>竞品对比：同时监测竞品品牌的 AI 引用情况（同一问题下的对比）</li>
+  </ul>
+
+  <h2 class="sub-title">10.2 SEO 排名监测（Phase 2）</h2>
+  <ul class="req-list">
+    <li><span class="req-id">L5-08</span>关键词排名追踪：配置目标关键词，每周自动抓取百度/Google 排名位置</li>
+    <li><span class="req-id">L5-09</span>排名变化提醒：关键词排名发生显著变化（±5位以上）时推送通知</li>
+    <li><span class="req-id">L5-10</span>排名历史趋势图：展示过去 3/6/12 个月的排名变化曲线</li>
+  </ul>
+
+  <h2 class="sub-title">10.3 品牌声誉监控（Phase 3）</h2>
+  <ul class="req-list">
+    <li><span class="req-id">L5-11</span>全网品牌提及监测：监测品牌名称在各平台的新增提及</li>
+    <li><span class="req-id">L5-12</span>情感分析：对品牌提及内容进行情感分类（正面/中性/负面）</li>
+    <li><span class="req-id">L5-13</span>负面内容预警：发现负面品牌提及时实时推送</li>
+  </ul>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 11 L6 数据分析 -->
+<!-- ════════════════════════════════════ -->
+<section id="L6" class="prd-section">
+  <div class="section-eyebrow">11 · Layer 6 · Analytics</div>
+  <h1 class="section-title">数据分析模块功能需求</h1>
+
+  <div class="infobox blue"><strong>层级目标</strong>汇聚效果数据与监测数据，形成智能决策层。不只是"看数据"，而是"数据告诉你下一步怎么做"。</div>
+
+  <h2 class="sub-title">11.1 内容效果看板（MVP）</h2>
+  <ul class="req-list">
+    <li><span class="req-id">L6-01</span>概览仪表盘：展示全局关键指标——总内容数、本月新增、平均 SEO 分、平均 GEO 分</li>
+    <li><span class="req-id">L6-02</span>各平台效果汇总：各平台内容数量、发布频率、平均互动率对比（需用户手动录入数据或平台授权）</li>
+    <li><span class="req-id">L6-03</span>内容效果排行：按浏览量/互动率/SEO评分排列的 Top 10 内容列表</li>
+    <li><span class="req-id">L6-04</span>发布趋势图：月/周维度的内容发布数量趋势</li>
+    <li><span class="req-id">L6-05</span>标签分布图：展示内容库中各主题标签的分布情况，识别内容覆盖盲区</li>
+  </ul>
+
+  <h2 class="sub-title">11.2 GEO 可见性分析（Phase 2）</h2>
+  <ul class="req-list">
+    <li><span class="req-id">L6-06</span>AI 引用率总览：核心探针问题的综合引用率，历史趋势对比</li>
+    <li><span class="req-id">L6-07</span>问题级引用分析：每个探针问题的独立引用情况，找出引用率高/低的问题</li>
+    <li><span class="req-id">L6-08</span>引用内容归因：哪些具体内容被 AI 引用，引用频次排行</li>
+    <li><span class="req-id">L6-09</span>AI 描述质量追踪：AI 对品牌的描述准确度和情感倾向趋势</li>
+    <li><span class="req-id">L6-10</span>高引用内容特征分析：分析高引用率内容的共同特征（格式、长度、结构），指导后续创作</li>
+  </ul>
+
+  <h2 class="sub-title">11.3 内容 ROI 分析（Phase 2）</h2>
+  <ul class="req-list">
+    <li><span class="req-id">L6-11</span>内容价值模型：根据自然搜索流量价值（关键词竞价参考价 × 带来的流量）估算内容资产价值</li>
+    <li><span class="req-id">L6-12</span>投入成本录入：支持录入内容创作的人工成本（小时数 × 时薪）</li>
+    <li><span class="req-id">L6-13</span>ROI 报告自动生成：输出包含内容价值/成本/ROI 比值的月度报告</li>
+    <li><span class="req-id">L6-14</span>客户报告导出：生成可直接发给客户的 PDF 报告（白标，显示客户品牌信息）</li>
+    <li><span class="req-id">L6-15</span>累积价值追踪：展示内容资产的累积价值增长曲线</li>
+  </ul>
+
+  <h2 class="sub-title">11.4 AI 策略建议引擎（Phase 3）</h2>
+  <ul class="req-list">
+    <li><span class="req-id">L6-16</span>选题推荐：基于关键词机会、GEO 空白、竞品分析，推荐下期内容选题列表（每次 5–10 个）</li>
+    <li><span class="req-id">L6-17</span>优化优先级：列出当前内容库中 ROI 最高的待优化内容，给出优化建议</li>
+    <li><span class="req-id">L6-18</span>发布节奏建议：根据历史数据，建议各平台最优发布时间和频率</li>
+    <li><span class="req-id">L6-19</span>GEO 内容规范：基于高引用内容特征，自动生成适用于当前客户的 GEO 内容写作规范</li>
+    <li><span class="req-id">L6-20</span>月度策略简报：自动生成包含上月回顾和下月建议的策略简报</li>
+  </ul>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 12 数据模型 -->
+<!-- ════════════════════════════════════ -->
+<section id="datamodel" class="prd-section">
+  <div class="section-eyebrow">12 · Data Model</div>
+  <h1 class="section-title">数据模型设计</h1>
+
+  <h2 class="sub-title">12.1 核心数据实体</h2>
+
+  <h3 class="sub-sub">ContentItem（内容单元）</h3>
+  <div class="schema-block">
+    <div class="sch-head">// 核心内容单元 · 系统最基础的数据结构</div>
+    <span class="sch-type">ContentItem</span> {<br>
+    &nbsp;&nbsp;<span class="sch-key">id</span>:             <span class="sch-val">UUID</span>          <span class="sch-comment">// 全局唯一标识</span><br>
+    &nbsp;&nbsp;<span class="sch-key">client_id</span>:      <span class="sch-val">UUID</span>          <span class="sch-comment">// 所属客户</span><br>
+    &nbsp;&nbsp;<span class="sch-key">title</span>:          <span class="sch-val">String</span>        <span class="sch-comment">// 内容标题</span><br>
+    &nbsp;&nbsp;<span class="sch-key">body</span>:           <span class="sch-val">Text</span>          <span class="sch-comment">// 正文内容（Markdown）</span><br>
+    &nbsp;&nbsp;<span class="sch-key">body_raw</span>:       <span class="sch-val">Text</span>          <span class="sch-comment">// 原始格式快照</span><br>
+    &nbsp;&nbsp;<span class="sch-key">word_count</span>:     <span class="sch-val">Integer</span>       <span class="sch-comment">// 字数</span><br>
+    &nbsp;&nbsp;<span class="sch-key">source_platform</span>: <span class="sch-val">Enum</span>          <span class="sch-comment">// wechat / xiaohongshu / website / linkedin / manual</span><br>
+    &nbsp;&nbsp;<span class="sch-key">source_url</span>:     <span class="sch-val">String?</span>       <span class="sch-comment">// 原始链接（可空）</span><br>
+    &nbsp;&nbsp;<span class="sch-key">published_at</span>:   <span class="sch-val">DateTime?</span>     <span class="sch-comment">// 原始发布时间</span><br>
+    &nbsp;&nbsp;<span class="sch-key">status</span>:         <span class="sch-val">Enum</span>          <span class="sch-comment">// draft / review / published / archived</span><br>
+    &nbsp;&nbsp;<span class="sch-key">seo_score</span>:      <span class="sch-val">Float</span>         <span class="sch-comment">// 0–100</span><br>
+    &nbsp;&nbsp;<span class="sch-key">geo_score</span>:      <span class="sch-val">Float</span>         <span class="sch-comment">// 0–100</span><br>
+    &nbsp;&nbsp;<span class="sch-key">tags</span>:           <span class="sch-val">String[]</span>      <span class="sch-comment">// 标签数组</span><br>
+    &nbsp;&nbsp;<span class="sch-key">meta_description</span>: <span class="sch-val">String?</span>     <span class="sch-comment">// SEO Meta 描述</span><br>
+    &nbsp;&nbsp;<span class="sch-key">schema_json</span>:    <span class="sch-val">JSON?</span>         <span class="sch-comment">// 结构化数据</span><br>
+    &nbsp;&nbsp;<span class="sch-key">created_at</span>:     <span class="sch-val">DateTime</span>      <br>
+    &nbsp;&nbsp;<span class="sch-key">updated_at</span>:     <span class="sch-val">DateTime</span>      <br>
+    }
+  </div>
+
+  <h3 class="sub-sub">Client（客户）</h3>
+  <div class="schema-block">
+    <span class="sch-type">Client</span> {<br>
+    &nbsp;&nbsp;<span class="sch-key">id</span>:             <span class="sch-val">UUID</span><br>
+    &nbsp;&nbsp;<span class="sch-key">name</span>:           <span class="sch-val">String</span>        <span class="sch-comment">// 客户名称，如"准仓海外仓"</span><br>
+    &nbsp;&nbsp;<span class="sch-key">industry</span>:       <span class="sch-val">String</span>        <span class="sch-comment">// 所属行业</span><br>
+    &nbsp;&nbsp;<span class="sch-key">brand_keywords</span>: <span class="sch-val">String[]</span>      <span class="sch-comment">// 品牌核心关键词</span><br>
+    &nbsp;&nbsp;<span class="sch-key">probe_questions</span>: <span class="sch-val">String[]</span>     <span class="sch-comment">// GEO 探针问题库</span><br>
+    &nbsp;&nbsp;<span class="sch-key">platforms</span>:      <span class="sch-val">Platform[]</span>    <span class="sch-comment">// 关联平台配置</span><br>
+    &nbsp;&nbsp;<span class="sch-key">plan</span>:           <span class="sch-val">Enum</span>          <span class="sch-comment">// starter / pro / agency</span><br>
+    }
+  </div>
+
+  <h3 class="sub-sub">GeoMonitorRecord（GEO 监测记录）</h3>
+  <div class="schema-block">
+    <span class="sch-type">GeoMonitorRecord</span> {<br>
+    &nbsp;&nbsp;<span class="sch-key">id</span>:              <span class="sch-val">UUID</span><br>
+    &nbsp;&nbsp;<span class="sch-key">client_id</span>:       <span class="sch-val">UUID</span><br>
+    &nbsp;&nbsp;<span class="sch-key">probe_question</span>:  <span class="sch-val">String</span>        <span class="sch-comment">// 探针问题</span><br>
+    &nbsp;&nbsp;<span class="sch-key">ai_engine</span>:       <span class="sch-val">Enum</span>          <span class="sch-comment">// chatgpt / perplexity / gemini</span><br>
+    &nbsp;&nbsp;<span class="sch-key">response_text</span>:   <span class="sch-val">Text</span>          <span class="sch-comment">// AI 回答原文</span><br>
+    &nbsp;&nbsp;<span class="sch-key">cited</span>:           <span class="sch-val">Boolean</span>       <span class="sch-comment">// 是否引用了客户内容</span><br>
+    &nbsp;&nbsp;<span class="sch-key">cite_accuracy</span>:   <span class="sch-val">Float?</span>        <span class="sch-comment">// 引用准确度 0–1</span><br>
+    &nbsp;&nbsp;<span class="sch-key">sentiment</span>:       <span class="sch-val">Enum?</span>         <span class="sch-comment">// positive / neutral / negative</span><br>
+    &nbsp;&nbsp;<span class="sch-key">queried_at</span>:      <span class="sch-val">DateTime</span><br>
+    }
+  </div>
+
+  <h2 class="sub-title">12.2 实体关系</h2>
+  <table class="prd-table">
+    <thead><tr><th>关系</th><th>类型</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>User → Client</td><td>多对多</td><td>一个用户可管理多个客户；一个客户可被多个用户协作</td></tr>
+      <tr><td>Client → ContentItem</td><td>一对多</td><td>一个客户拥有多篇内容</td></tr>
+      <tr><td>ContentItem → ContentVersion</td><td>一对多</td><td>一篇内容有多个历史版本</td></tr>
+      <tr><td>Client → GeoMonitorRecord</td><td>一对多</td><td>一个客户有多条 GEO 监测记录</td></tr>
+      <tr><td>ContentItem → PublishRecord</td><td>一对多</td><td>一篇内容可在多个平台发布，各有独立记录</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 13 接口设计 -->
+<!-- ════════════════════════════════════ -->
+<section id="api" class="prd-section">
+  <div class="section-eyebrow">13 · API Design</div>
+  <h1 class="section-title">接口设计规范</h1>
+
+  <h2 class="sub-title">13.1 RESTful API 规范</h2>
+  <table class="prd-table">
+    <thead><tr><th>方法</th><th>路径</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td>/api/v1/clients/:id/contents</td><td>获取客户内容列表，支持筛选/排序/分页</td></tr>
+      <tr><td>POST</td><td>/api/v1/contents</td><td>创建内容（上传/录入）</td></tr>
+      <tr><td>PUT</td><td>/api/v1/contents/:id</td><td>更新内容，触发重新评分</td></tr>
+      <tr><td>POST</td><td>/api/v1/contents/:id/optimize</td><td>触发 AI 优化分析，返回评分和建议</td></tr>
+      <tr><td>POST</td><td>/api/v1/contents/:id/publish</td><td>发布到指定平台</td></tr>
+      <tr><td>GET</td><td>/api/v1/clients/:id/geo-records</td><td>获取 GEO 监测历史记录</td></tr>
+      <tr><td>POST</td><td>/api/v1/clients/:id/geo-probe</td><td>手动触发 GEO 探针查询</td></tr>
+      <tr><td>GET</td><td>/api/v1/clients/:id/analytics</td><td>获取分析数据，支持时间范围参数</td></tr>
+      <tr><td>POST</td><td>/api/v1/clients/:id/report</td><td>生成 ROI 报告（异步，返回任务ID）</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">13.2 外部平台集成接口</h2>
+  <table class="prd-table">
+    <thead><tr><th>平台</th><th>集成方式</th><th>所需权限</th><th>阶段</th></tr></thead>
+    <tbody>
+      <tr><td>微信公众号</td><td>微信公众平台 API</td><td>素材管理 / 草稿接口权限</td><td>Phase 2</td></tr>
+      <tr><td>ChatGPT</td><td>OpenAI API（GPT-4o）</td><td>Chat Completions API</td><td>Phase 2</td></tr>
+      <tr><td>Perplexity</td><td>Perplexity API</td><td>Chat API</td><td>Phase 2</td></tr>
+      <tr><td>Google Search Console</td><td>GSC API</td><td>只读权限</td><td>Phase 3</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 14 UX -->
+<!-- ════════════════════════════════════ -->
+<section id="ux" class="prd-section">
+  <div class="section-eyebrow">14 · UX & Design</div>
+  <h1 class="section-title">交互与设计规范</h1>
+
+  <h2 class="sub-title">14.1 设计原则</h2>
+  <ul class="req-list">
+    <li><span class="req-id">UX-01</span><strong>效率优先：</strong>核心操作（内容入库、查看评分、生成报告）不超过 3 步完成</li>
+    <li><span class="req-id">UX-02</span><strong>数据可视：</strong>所有评分和趋势以图表而非纯数字呈现，一眼看懂</li>
+    <li><span class="req-id">UX-03</span><strong>建议可执行：</strong>AI 建议必须具体到"这句话改成这样"，而非泛泛的方向建议</li>
+    <li><span class="req-id">UX-04</span><strong>多客户无缝切换：</strong>客户工作区切换不超过 2 次点击，当前客户始终在顶部显示</li>
+  </ul>
+
+  <h2 class="sub-title">14.2 关键页面线框说明</h2>
+
+  <h3 class="sub-sub">内容详情页</h3>
+  <div class="wireframe">
+    <div class="wf-title">内容详情页布局</div>
+    <div class="wf-row">
+      <div class="wf-block dark" style="flex:0 0 200px;min-height:300px;">左侧：内容元数据<br><br><small>标题 / 来源 / 日期<br>状态 / 标签<br>——<br>SEO评分环形图<br>GEO评分环形图<br>——<br>操作按钮</small></div>
+      <div class="wf-block tall" style="flex:1;min-height:300px;flex-direction:column;align-items:flex-start;padding:12px;">
+        <div class="wf-block" style="width:100%;margin-bottom:8px;">内容全文展示（Markdown 渲染）</div>
+        <div class="wf-block accent" style="width:100%;">优化建议面板（可折叠）<br><small>SEO建议列表 / GEO改写建议 / 一键应用</small></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub-sub">GEO 监测看板</h3>
+  <div class="wireframe">
+    <div class="wf-title">GEO 可见性看板</div>
+    <div class="wf-row">
+      <div class="wf-block">综合引用率<br><small>大数字 + 趋势箭头</small></div>
+      <div class="wf-block">本周查询次数</div>
+      <div class="wf-block">准确率均值</div>
+      <div class="wf-block">情感倾向分布</div>
+    </div>
+    <div class="wf-row">
+      <div class="wf-block tall" style="flex:2;">引用率趋势折线图（12周）</div>
+      <div class="wf-block tall" style="flex:1;">探针问题引用率排行</div>
+    </div>
+    <div class="wf-row">
+      <div class="wf-block tall" style="min-height:60px;">最新 AI 回答记录列表（问题 · 引用状态 · 查询时间 · 查看详情）</div>
+    </div>
+  </div>
+
+  <h2 class="sub-title">14.3 通知设计</h2>
+  <table class="prd-table">
+    <thead><tr><th>通知类型</th><th>触发条件</th><th>通知渠道</th><th>优先级</th></tr></thead>
+    <tbody>
+      <tr><td>GEO 异常预警</td><td>AI 引擎给出负面或错误描述</td><td>系统 + 邮件</td><td><span class="badge badge-p0">P0</span></td></tr>
+      <tr><td>内容审核通知</td><td>内容提交客户审核</td><td>邮件</td><td><span class="badge badge-p1">P1</span></td></tr>
+      <tr><td>周报推送</td><td>每周一自动生成</td><td>邮件</td><td><span class="badge badge-p2">P2</span></td></tr>
+      <tr><td>排名显著变化</td><td>关键词排名变化 ±5</td><td>系统</td><td><span class="badge badge-p1">P1</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 15 技术 -->
+<!-- ════════════════════════════════════ -->
+<section id="tech" class="prd-section">
+  <div class="section-eyebrow">15 · Technical Architecture</div>
+  <h1 class="section-title">技术选型方案</h1>
+
+  <h2 class="sub-title">15.1 技术栈选型</h2>
+  <table class="prd-table">
+    <thead><tr><th>层</th><th>技术</th><th>选型理由</th></tr></thead>
+    <tbody>
+      <tr><td>前端框架</td><td>Next.js 14 (App Router)</td><td>SSR 利于 SEO；文件路由简单；部署 Vercel 零配置</td></tr>
+      <tr><td>UI 组件</td><td>Tailwind CSS + shadcn/ui</td><td>快速构建，风格统一，无需设计系统</td></tr>
+      <tr><td>数据可视化</td><td>Recharts</td><td>React 生态，轻量，满足看板图表需求</td></tr>
+      <tr><td>后端 & 数据库</td><td>Supabase (PostgreSQL)</td><td>含认证/实时订阅/文件存储，一站式，开发速度快</td></tr>
+      <tr><td>全文搜索</td><td>PostgreSQL FTS + pg_trgm</td><td>无需额外搜索服务，满足中小数据量需求</td></tr>
+      <tr><td>向量搜索</td><td>pgvector (Supabase)</td><td>内容相似度检测、语义搜索</td></tr>
+      <tr><td>AI 核心</td><td>Claude API (claude-sonnet)</td><td>内容分析/GEO评分/优化建议/策略引擎</td></tr>
+      <tr><td>GEO 探针</td><td>OpenAI API + Perplexity API</td><td>模拟用户在 AI 引擎搜索行为</td></tr>
+      <tr><td>定时任务</td><td>Supabase Edge Functions + Cron</td><td>GEO 探针定时执行，无需独立服务器</td></tr>
+      <tr><td>文件存储</td><td>Supabase Storage</td><td>存储原始上传文件</td></tr>
+      <tr><td>邮件发送</td><td>Resend</td><td>开发者友好，API 简单，免费额度够用</td></tr>
+      <tr><td>PDF 生成</td><td>Puppeteer (Serverless)</td><td>将报告页面渲染为 PDF</td></tr>
+      <tr><td>部署</td><td>Vercel + Supabase Cloud</td><td>零运维，按量付费，适合 MVP 快速迭代</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">15.2 AI 服务调用策略</h2>
+  <ul class="req-list">
+    <li><span class="req-id">TECH-01</span>内容分析/评分：使用 Claude Sonnet，结构化输出 JSON 格式评分结果</li>
+    <li><span class="req-id">TECH-02</span>优化建议生成：Claude Sonnet，要求输出具体可执行的修改建议（段落级别）</li>
+    <li><span class="req-id">TECH-03</span>GEO 探针查询：ChatGPT-4o mini（成本低）+ Perplexity（GEO 场景更真实）</li>
+    <li><span class="req-id">TECH-04</span>策略建议引擎：Claude Opus（Phase 3，复杂推理任务）</li>
+    <li><span class="req-id">TECH-05</span>Token 控制：内容分析时截取前 3000 字，长内容分块处理，避免超出上下文限制</li>
+    <li><span class="req-id">TECH-06</span>缓存策略：相同内容的评分结果缓存 24 小时，避免重复 API 调用</li>
+  </ul>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 16 NFR -->
+<!-- ════════════════════════════════════ -->
+<section id="nfr" class="prd-section">
+  <div class="section-eyebrow">16 · Non-Functional Requirements</div>
+  <h1 class="section-title">非功能性需求</h1>
+
+  <table class="prd-table">
+    <thead><tr><th>类别</th><th>需求</th><th>指标</th></tr></thead>
+    <tbody>
+      <tr><td><strong>性能</strong></td><td>页面加载速度</td><td>首屏加载 &lt; 2s（Vercel CDN 加持）</td></tr>
+      <tr><td></td><td>内容搜索响应</td><td>&lt; 500ms（PostgreSQL FTS）</td></tr>
+      <tr><td></td><td>AI 分析响应</td><td>&lt; 10s（异步任务，显示进度条）</td></tr>
+      <tr><td><strong>可用性</strong></td><td>服务可用率</td><td>≥ 99.5%（Supabase/Vercel SLA）</td></tr>
+      <tr><td></td><td>数据备份</td><td>Supabase 自动每日备份，保留 7 天</td></tr>
+      <tr><td><strong>安全性</strong></td><td>数据隔离</td><td>多客户数据严格隔离（Row Level Security）</td></tr>
+      <tr><td></td><td>认证</td><td>Supabase Auth，支持邮箱密码 + OAuth</td></tr>
+      <tr><td></td><td>API 密钥</td><td>第三方 API 密钥加密存储，不暴露给前端</td></tr>
+      <tr><td><strong>扩展性</strong></td><td>数据量</td><td>单客户支持 10,000+ 内容条目无性能衰减</td></tr>
+      <tr><td></td><td>并发用户</td><td>MVP 阶段支持 50 并发，Phase 3 可横向扩展</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 17 路线图 -->
+<!-- ════════════════════════════════════ -->
+<section id="roadmap" class="prd-section">
+  <div class="section-eyebrow">17 · Roadmap</div>
+  <h1 class="section-title">迭代路线图</h1>
+
+  <table class="roadmap-table">
+    <thead>
+      <tr>
+        <th>阶段</th><th>时间</th><th>核心目标</th><th>交付功能</th><th>验收标准</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="phase-cell phase-1">Phase 1<br>MVP</span></td>
+        <td>第 1–8 周</td>
+        <td>跑通核心流程，验证假设</td>
+        <td>
+          内容手动上传/链接导入<br>
+          统一内容库（搜索/筛选）<br>
+          自动标签体系<br>
+          基础 SEO 检测评分<br>
+          内容效果看板<br>
+          单客户（准仓）完整流程
+        </td>
+        <td>
+          准仓 50 篇内容入库完成<br>
+          核心流程无阻断问题<br>
+          Bruce 日常使用满意
+        </td>
+      </tr>
+      <tr>
+        <td><span class="phase-cell phase-2">Phase 2<br>Beta</span></td>
+        <td>第 9–20 周</td>
+        <td>GEO 差异化上线，扩展客户</td>
+        <td>
+          GEO 引用优化引擎<br>
+          AI 引用追踪监测<br>
+          内容版本管理<br>
+          品牌知识库<br>
+          多平台一键发布（微信）<br>
+          客户审核工作流<br>
+          ROI 分析报告<br>
+          GEO 可见性分析<br>
+          多客户工作区（3–5 客户）
+        </td>
+        <td>
+          3 个付费客户上线<br>
+          月收入 ¥3,000+<br>
+          GEO 监测数据可正常采集<br>
+          客户可独立查看报告
+        </td>
+      </tr>
+      <tr>
+        <td><span class="phase-cell phase-3">Phase 3<br>GA</span></td>
+        <td>第 21–36 周</td>
+        <td>SaaS 化，AI 策略引擎上线</td>
+        <td>
+          AI 策略建议引擎<br>
+          Schema 自动生成<br>
+          品牌声誉全网监控<br>
+          自助注册与计费系统<br>
+          白标客户报告<br>
+          Agency 多团队工作区<br>
+          公开上线
+        </td>
+        <td>
+          月收入 ¥20,000+<br>
+          付费客户 ≥ 20<br>
+          月留存率 ≥ 80%<br>
+          NPS ≥ 50
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="infobox green">
+    <strong>MVP 优先级策略</strong>
+    Phase 1 专注"证明可行"：内容管理核心流程 + 一个真实客户（准仓）完整跑通。GEO 是差异化核心，但需要 Phase 2 的数据积累才能体现价值，不放入 MVP。数据分析看板在 MVP 中做基础版本，主要用于内部验证，不作为 MVP 核心交付物。
+  </div>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 18 风险 -->
+<!-- ════════════════════════════════════ -->
+<section id="risks" class="prd-section">
+  <div class="section-eyebrow">18 · Risks & Assumptions</div>
+  <h1 class="section-title">风险与假设</h1>
+
+  <h2 class="sub-title">18.1 核心假设</h2>
+  <ul class="req-list">
+    <li><span class="req-id">ASM-01</span>内容营销服务商愿意为"能帮助向客户证明价值"的工具付费</li>
+    <li><span class="req-id">ASM-02</span>GEO 优化是 2025 年内容营销的真实需求，而非超前概念</li>
+    <li><span class="req-id">ASM-03</span>AI 引擎 API（ChatGPT、Perplexity）的调用成本在可控范围内（每客户 &lt;¥50/月）</li>
+    <li><span class="req-id">ASM-04</span>微信公众号 API 在 MVP 阶段可以通过链接导入替代，不阻断核心流程</li>
+  </ul>
+
+  <h2 class="sub-title">18.2 风险识别与应对</h2>
+  <table class="prd-table">
+    <thead><tr><th>风险</th><th>概率</th><th>影响</th><th>应对策略</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>AI 引擎 API 政策变化导致 GEO 探针无法使用</td>
+        <td><span class="badge badge-p1">中</span></td>
+        <td>高</td>
+        <td>多 AI 引擎并行支持（ChatGPT + Perplexity + Gemini），单一引擎下线不影响整体功能</td>
+      </tr>
+      <tr>
+        <td>微信公众号 API 权限申请困难</td>
+        <td><span class="badge badge-p1">中</span></td>
+        <td>中</td>
+        <td>MVP 阶段以链接导入替代，Phase 2 再推进 API 对接</td>
+      </tr>
+      <tr>
+        <td>AI 分析成本超出预期</td>
+        <td><span class="badge badge-p2">低</span></td>
+        <td>中</td>
+        <td>实施缓存策略（24h）+ Token 截断（3000字）+ 用量监控告警</td>
+      </tr>
+      <tr>
+        <td>客户对 GEO 概念认知不足，难以说服付费</td>
+        <td><span class="badge badge-p1">中</span></td>
+        <td>高</td>
+        <td>先以 SEO 工具切入，GEO 作为增值能力逐步引入；准仓案例作为教育素材</td>
+      </tr>
+      <tr>
+        <td>超级个体单人开发进度风险</td>
+        <td><span class="badge badge-p1">中</span></td>
+        <td>中</td>
+        <td>Phase 1 功能严格收窄，不做超出 MVP 范围的内容；使用 Claude Code 加速开发</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- 19 附录 -->
+<!-- ════════════════════════════════════ -->
+<section id="appendix" class="prd-section">
+  <div class="section-eyebrow">19 · Appendix</div>
+  <h1 class="section-title">附录与变更记录</h1>
+
+  <h2 class="sub-title">19.1 术语表</h2>
+  <table class="prd-table">
+    <thead><tr><th>术语</th><th>定义</th></tr></thead>
+    <tbody>
+      <tr><td><strong>GEO</strong></td><td>Generative Engine Optimization，生成式引擎优化。针对 ChatGPT、Perplexity 等 AI 搜索引擎的内容优化方法。</td></tr>
+      <tr><td><strong>SEO</strong></td><td>Search Engine Optimization，搜索引擎优化。针对百度、Google 等传统搜索引擎的排名优化。</td></tr>
+      <tr><td><strong>内容单元</strong></td><td>系统内标准化的内容数据结构，包含正文、元数据、标签、评分等字段。</td></tr>
+      <tr><td><strong>探针问题</strong></td><td>用于 GEO 监测的预设问题，定期向 AI 引擎查询，检测品牌内容的引用情况。</td></tr>
+      <tr><td><strong>GEO 可引用性</strong></td><td>内容被 AI 引擎引用的可能性评估指标，综合权威度、结构清晰度、立场明确度等维度。</td></tr>
+      <tr><td><strong>超级个体</strong></td><td>通过 AI 工具替代传统团队、独立运营多业务线的个人操盘者，ContentHub 的核心目标用户。</td></tr>
+      <tr><td><strong>ROI 报告</strong></td><td>内容投资回报率报告，量化内容资产的商业价值，用于向客户证明内容营销效果。</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">19.2 竞品对比</h2>
+  <table class="prd-table">
+    <thead><tr><th>产品</th><th>定位</th><th>ContentHub 对比优势</th></tr></thead>
+    <tbody>
+      <tr><td>Contentful</td><td>企业级 Headless CMS</td><td>ContentHub 有 GEO/SEO 优化能力；更轻量，面向服务商而非大企业</td></tr>
+      <tr><td>Semrush</td><td>SEO 分析工具</td><td>ContentHub 整合内容管理，不只是分析；增加 GEO 监测维度</td></tr>
+      <tr><td>Buffer / Hootsuite</td><td>社媒内容分发</td><td>ContentHub 有完整内容资产管理和 SEO/GEO 优化；不只是发布工具</td></tr>
+      <tr><td>Notion AI</td><td>笔记/知识管理</td><td>ContentHub 专注内容营销场景，有 SEO/GEO 评分和数据分析；不是通用工具</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-title">19.3 变更记录</h2>
+  <table class="prd-table changelog">
+    <thead><tr><th>版本</th><th>日期</th><th>变更内容</th><th>作者</th></tr></thead>
+    <tbody>
+      <tr><td>v1.0</td><td>2025</td><td>初版创建，包含六层架构全部功能需求、数据模型、技术方案、路线图</td><td>Bruce</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div><!-- end .content -->
+</main>
+
+<script>
+// Active nav link on scroll
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + entry.target.id) {
+          link.classList.add('active');
+        }
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+sections.forEach(section => observer.observe(section));
+</script>
+</body>
+</html>
